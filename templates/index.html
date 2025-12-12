@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"
+      integrity="sha384-AYmEC3Yw5cVb3ZcuHtOA93w35dYTsvhLPVnYs9eStHfGJvOvKxVfELGroGkvsg+p"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="shortcut icon"
+      href="{{ url_for('static', filename='img/favicon.ico') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/styles.css') }}"
+    />
+    <title>ENCRYPT OR DECRYPT FILE</title>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="signin-signup">
+        <form
+          class="sign-in-form"
+          action="/encrypt"
+          method="post"
+          enctype="multipart/form-data"
+          id="form-encrypt"
+        >
+          <h2 class="title">Encrypt File</h2>
+
+          <div id="drop-area-encrypt" class="drag-area">
+            <div class="icon"><i class="fas fa-cloud-upload-alt"></i></div>
+            <p class="drop-text">
+              Drag &amp; drop file here or click to browse
+            </p>
+            <input
+              class="clearable"
+              type="file"
+              name="file"
+              id="file-input-encrypt"
+              required
+            />
+          </div>
+          <p id="file-name-encrypt"></p>
+
+          <div class="input-field">
+            <i class="fas fa-lock"></i>
+            <input
+              class="clearable"
+              type="password"
+              name="password"
+              id="passwordencrypt"
+              placeholder="Password"
+              required
+            />
+          </div>
+          <div class="input-field">
+            <i class="fas fa-lock"></i>
+            <input
+              class="clearable"
+              type="password"
+              name="confirm_password"
+              id="confirm_passwordencrypt"
+              placeholder="Confirm Password"
+              required
+            />
+          </div>
+          <p id="confirm_password_errorencrypt" class="error"></p>
+          <button class="btn" type="submit">Enkripsi</button>
+          <p class="account-text">
+            Dekripsi File? <a href="#" id="sign-up-btn2">decrypt</a>
+          </p>
+        </form>
+        <form
+          class="sign-up-form"
+          action="/decrypt"
+          method="post"
+          enctype="multipart/form-data"
+          id="form-decrypt"
+        >
+          <h2 class="title">Decrypt File</h2>
+          <div id="drop-area-decrypt" class="drag-area">
+            <div class="icon"><i class="fas fa-cloud-upload-alt"></i></div>
+            <p class="drop-text">
+              Drag &amp; drop file here or click to browse
+            </p>
+            <input
+              class="clearable"
+              type="file"
+              name="file"
+              id="file-input-decrypt"
+              required
+            />
+          </div>
+          <p id="file-name-decrypt"></p>
+          <div class="input-field">
+            <i class="fas fa-lock"></i>
+            <input
+              class="clearable"
+              type="password"
+              name="password"
+              id="passworddecrypt"
+              placeholder="Password"
+              required
+            />
+          </div>
+          <button class="btn" type="submit">Dekripsi</button>
+          <p class="account-text">
+            Enkripsi File? <a href="#" id="sign-in-btn2">Encrypt</a>
+          </p>
+        </form>
+      </div>
+      <div class="panels-container">
+        <div class="panel left-panel">
+          <div class="content">
+            <h3>Dekripsi File?</h3>
+            <p>
+              Proses mengembalikan data file yang telah dienkripsi ke bentuk
+              semula dengan menggunakan kunci dekripsi yang sesuai.
+            </p>
+            <br />
+
+            <h4>Amankan File?</h4>
+            <button class="btn" id="sign-in-btn">Enkripsi</button>
+          </div>
+          <img
+            src="{{ url_for('static', filename='img/img1.svg') }}"
+            alt="img-vector"
+            class="image"
+          />
+        </div>
+        <div class="panel right-panel">
+          <div class="content">
+            <h3>Enkripsi File?</h3>
+            <p>
+              Proses melindungi dan mengamankan isi file dengan mengubahnya
+              menjadi format terenkripsi agar hanya pihak yang memiliki kunci
+              yang benar dapat membukanya.
+            </p>
+            <br />
+
+            <h4>Buka File Yang Di Enkripsi ?</h4>
+
+            <button class="btn" id="sign-up-btn">Dekripsi</button>
+          </div>
+          <img
+            src="{{ url_for('static', filename='img/img2.svg') }}"
+            alt="img-vector"
+            class="image"
+          />
+          <br />
+        </div>
+      </div>
+      <div class="footer">&copy; 2023 Taufik Hidayat Zebua</div>
+    </div>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script></script>
+  </body>
+</html>
